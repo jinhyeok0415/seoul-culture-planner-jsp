@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+  <display-name>서울결 - 서울 문화행사 플래너</display-name>
+
+  <!-- 필터는 web.xml 순서대로 실행된다: 1) 인코딩 → 2) 같은 출처 확인 → 3) 로그인 확인 -->
+  <filter>
+    <filter-name>EncodingFilter</filter-name>
+    <filter-class>com.seoulgyeol.filter.EncodingFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>EncodingFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <filter>
+    <filter-name>SameOriginFilter</filter-name>
+    <filter-class>com.seoulgyeol.filter.SameOriginFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>SameOriginFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+
+  <filter>
+    <filter-name>AuthFilter</filter-name>
+    <filter-class>com.seoulgyeol.filter.AuthFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/my/*</url-pattern>
+    <url-pattern>/api/plans</url-pattern>
+    <url-pattern>/api/plans/*</url-pattern>
+    <url-pattern>/api/favorites</url-pattern>
+    <url-pattern>/api/favorites/*</url-pattern>
+    <url-pattern>/api/reviews</url-pattern>
+    <url-pattern>/api/reviews/*</url-pattern>
+    <url-pattern>/api/sync</url-pattern>
+  </filter-mapping>
+
+  <!-- 세션: 2시간, JavaScript 에서 쿠키 접근 불가(HttpOnly) -->
+  <session-config>
+    <session-timeout>120</session-timeout>
+    <cookie-config>
+      <http-only>true</http-only>
+    </cookie-config>
+    <tracking-mode>COOKIE</tracking-mode>
+  </session-config>
+
+  <!-- JSP 설정: 모든 JSP 를 UTF-8 로, 스크립틀릿은 쓰지 않는다 -->
+  <jsp-config>
+    <jsp-property-group>
+      <url-pattern>*.jsp</url-pattern>
+      <page-encoding>UTF-8</page-encoding>
+      <scripting-invalid>true</scripting-invalid>
+    </jsp-property-group>
+    <jsp-property-group>
+      <url-pattern>*.jspf</url-pattern>
+      <page-encoding>UTF-8</page-encoding>
+      <scripting-invalid>true</scripting-invalid>
+    </jsp-property-group>
+  </jsp-config>
+
+  <error-page>
+    <error-code>404</error-code>
+    <location>/WEB-INF/views/error/404.jsp</location>
+  </error-page>
+  <error-page>
+    <error-code>500</error-code>
+    <location>/WEB-INF/views/error/500.jsp</location>
+  </error-page>
+  <error-page>
+    <exception-type>java.lang.Throwable</exception-type>
+    <location>/WEB-INF/views/error/500.jsp</location>
+  </error-page>
+</web-app>

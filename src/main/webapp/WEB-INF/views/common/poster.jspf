@@ -1,0 +1,10 @@
+<%-- 포스터 조각: 호출 전에 posterEvent(Event) 를 설정한다. 이미지가 없거나 로드에 실패하면 분류 이름이 든 대체 이미지를 보여준다. --%>
+<c:choose>
+  <c:when test="${not empty posterEvent.imageUrl}">
+    <img class="sg-poster" src="<c:out value='${posterEvent.imageUrl}'/>" alt="<c:out value='${posterEvent.title}'/> 포스터" loading="lazy" data-poster>
+    <div class="sg-poster-fallback" hidden><span><c:out value="${empty posterEvent.category ? '문화행사' : posterEvent.category}"/></span></div>
+  </c:when>
+  <c:otherwise>
+    <div class="sg-poster-fallback"><span><c:out value="${empty posterEvent.category ? '문화행사' : posterEvent.category}"/></span></div>
+  </c:otherwise>
+</c:choose>

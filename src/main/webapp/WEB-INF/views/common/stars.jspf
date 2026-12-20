@@ -1,0 +1,4 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%-- 읽기 전용 별점 표시. 사용 전에 starValue 를 c:set 한다. --%>
+<span class="sg-stars" role="img" aria-label="별점 5점 만점에 ${starValue}점"><c:forEach begin="1" end="5" var="n"><span class="sg-star ${n <= starValue ? 'on' : ''}" aria-hidden="true">★</span></c:forEach></span>

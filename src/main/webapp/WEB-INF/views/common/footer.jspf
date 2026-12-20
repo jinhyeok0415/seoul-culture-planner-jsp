@@ -1,0 +1,8 @@
+</main>
+<footer class="sg-footer">
+  <div class="container">서울결 · 데이터 출처: 서울 열린데이터광장 · 대진대학교 기말 프로젝트</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="${ctx}/static/js/app.js"></script>
+</body>
+</html>

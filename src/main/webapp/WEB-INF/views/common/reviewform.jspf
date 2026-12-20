@@ -1,0 +1,27 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%-- 후기 작성/수정 공용 폼. 사용 전에 mode(create|edit), idSuffix, formReview(수정 시 기존 후기, 작성 시 비움)를 c:set 한다. --%>
+<form data-review-form="${mode}" <c:if test="${mode == 'create'}">data-api="${ctx}/api/reviews" data-event-id="${event.id}"</c:if> novalidate>
+  <div class="mb-3">
+    <span class="form-label d-block" id="rating-label-${idSuffix}">별점</span>
+    <div class="sg-stars sg-stars-input" role="radiogroup" aria-labelledby="rating-label-${idSuffix}" data-stars data-value="${empty formReview ? 0 : formReview.rating}">
+      <c:forEach begin="1" end="5" var="n">
+        <button type="button" role="radio" class="sg-star ${not empty formReview and n <= formReview.rating ? 'on' : ''}"
+                aria-checked="${not empty formReview and n == formReview.rating}" aria-label="${n}점" data-value="${n}">★</button>
+      </c:forEach>
+    </div>
+    <div class="field-error" data-error-for="rating"></div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="comment-${idSuffix}">한줄평 (선택)</label>
+    <textarea class="form-control" id="comment-${idSuffix}" name="comment" rows="3" maxlength="400"
+              placeholder="다녀온 느낌을 짧게 남겨 보세요."><c:out value="${formReview.comment}"/></textarea>
+    <div class="field-hint" data-count-for="comment">0 / 300자</div>
+    <div class="field-error" data-error-for="comment"></div>
+  </div>
+  <p class="sg-alert-error" data-form-error role="alert" hidden></p>
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary btn-sm">${mode == 'create' ? '후기 등록' : '후기 수정'}</button>
+    <button type="button" class="btn btn-outline btn-sm" data-action="${mode == 'create' ? 'review-cancel' : 'cancel-edit'}">취소</button>
+  </div>
+</form>
