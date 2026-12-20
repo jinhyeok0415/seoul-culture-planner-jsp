@@ -135,3 +135,17 @@ mvn test
 
 - 서울 API 원천 데이터에 일부 오입력(예: 종료일 2626년)이 있으며 그대로 저장합니다.
 - 수집은 종료 후 60일 이내 행사만 저장합니다(`collect.keep.days`).
+
+## 스크린샷
+
+모든 화면은 실제 MySQL 데이터로 Playwright 가 촬영한 것입니다(`screenshots/ui`, 코드·다이어그램·테스트 결과는 `screenshots/code|diagrams|tests`).
+
+| 홈 | 한글 검색 | 내 일정 |
+| --- | --- | --- |
+| ![홈](screenshots/ui/F0_01_home.png) | ![검색](screenshots/ui/F2_03_search_korean.png) | ![내 일정](screenshots/ui/F3_17_plans_list.png) |
+
+| 로그인 실패 | 비로그인 접근 차단 | 모바일 390px |
+| --- | --- | --- |
+| ![로그인 실패](screenshots/ui/F1_09_login_fail.png) | ![차단](screenshots/ui/F1_07_protected_redirect.png) | ![모바일](screenshots/ui/R_23_responsive_mobile_390.png) |
+
+테스트 결과: JUnit 73개 통과 → ![JUnit](screenshots/tests/junit_run.png)
