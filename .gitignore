@@ -1,0 +1,23 @@
+# Maven
+target/
+
+# IDE (Eclipse / VS Code / IntelliJ)
+.settings/
+.classpath
+.project
+.factorypath
+.vscode/
+.idea/
+*.iml
+
+# 실제 DB 비밀번호·API 키가 든 설정 파일은 올리지 않는다 (예시 파일만 올린다)
+src/main/resources/db.properties
+
+# 제출용 의존성 복사본 / 산출물
+src/main/webapp/WEB-INF/lib/
+*.war
+
+# 기타
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+# 이 파일을 같은 폴더에 db.properties 로 복사한 뒤 값을 채우세요. (db.properties 는 Git 에 올라가지 않습니다)
+#
+# [MySQL] 먼저 sql/seoulgyeol.sql 을 실행해 DB 와 테이블을 만들어 두세요.
+db.url=jdbc:mysql://localhost:3306/seoulgyeol?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_0900_ai_ci&serverTimezone=Asia/Seoul&useSSL=false&allowPublicKeyRetrieval=true
+db.user=YOUR_MYSQL_USER
+db.password=YOUR_MYSQL_PASSWORD
+
+# [서울 열린데이터광장] 일반 인증키 (https://data.seoul.go.kr 에서 무료 발급)
+# 비워 두면 외부 API 수집만 비활성화되고, SQL 파일에 들어 있는 샘플 데이터로 화면은 동작합니다.
+seoul.api.key=YOUR_SEOUL_OPEN_DATA_KEY
+
+# 수집 옵션: 종료 후 N일이 지난 행사는 저장하지 않음 / 마지막 수집 후 N시간 이내면 재수집 건너뜀
+collect.keep.days=60
+collect.throttle.hours=6
